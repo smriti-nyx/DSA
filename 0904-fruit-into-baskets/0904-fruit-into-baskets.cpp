@@ -6,7 +6,7 @@ public:
         int l = 0 ; 
         int r = 0 ; 
         int n = fruits.size() ; 
-        map<int , int>mpp ; 
+        unordered_map<int , int>mpp ; 
        while(r<n){
           //start storing elements from l to r 
         mpp[fruits[r]]++ ; 
