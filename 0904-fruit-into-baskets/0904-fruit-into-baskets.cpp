@@ -1,24 +1,34 @@
 class Solution {
 public:
     int totalFruit(vector<int>& fruits) {
-        //brute force 
-        int maxlen = 0 ; 
-        for(int i = 0 ; i <fruits.size() ; i++){
-                    unordered_set<int>st; 
+        //best solution 
+        int maxlen = 0 ;
+        int l = 0 ; 
+        int r = 0 ; 
+        int n = fruits.size() ; 
+        map<int , int>mpp ; 
+       while(r<n){
+          //start storing elements from l to r 
+        mpp[fruits[r]]++ ; 
 
-            for(int j = i ; j<fruits.size() ; j++){
-           
-                st.insert(fruits[j]) ; 
-                 if(st.size() >2){
-                break ; 
+
+       
+            if(mpp.size()>2){
+                mpp[fruits[l]]--; //decreses the freq of the fruit 
+                if(mpp[fruits[l]] == 0 ){
+                    mpp.erase(fruits[l]); 
+                }
+                 l++ ; 
             }
-             maxlen = max(maxlen , j-i+1) ; 
+            if(mpp.size()<=2){
+                       maxlen = max(maxlen , r-l+1);
 
-                
-
-        }
-        }
-        return maxlen ; 
+            }
+            r++ ;}
+        
+      
+    return maxlen ; 
+        
         
     }
 };
